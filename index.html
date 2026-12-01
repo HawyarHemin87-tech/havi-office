@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نرخی دراوەکان - نوسینگەی هاڤی</title>
+  <style>
+    :root {
+      --navy: #0f2454;
+      --navy-dark: #091636;
+      --gold: #d4a843;
+      --gold-light: #f3d68a;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #13203b;
+      --muted: #5c6b86;
+      --border: #dfe6f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: linear-gradient(135deg, #0b193c 0%, #17326e 55%, #0c1d45 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; color: var(--text); }
+    .board { width: 100%; max-width: 780px; background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); border: 2px solid rgba(212, 168, 67, 0.45); }
+    .header { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); color: #fff; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 4px solid var(--gold); }
+    .brand { display: flex; align-items: center; gap: 16px; }    .logo-box { width: 76px; height: 76px; border-radius: 50%; background: #fff; padding: 3px; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .brand-title h1 { font-size: 1.45rem; color: var(--gold-light); letter-spacing: 0.2px; }
+    .brand-title p { font-size: 0.9rem; color: #dce5f7; margin-top: 3px; }
+    .date-badge { text-align: left; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 168, 67, 0.4); padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; color: #f6f8fc; min-width: 155px; }
+    .rates-wrap { padding: 22px 28px; background: var(--bg); }
+    .table-head { display: grid; grid-template-columns: 1.5fr 1fr 1fr; padding: 10px 18px; color: var(--muted); font-size: 0.88rem; font-weight: 700; }
+    .table-head span:not(:first-child) { text-align: center; }
+    .rates-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .rate-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; align-items: center; background: var(--card); padding: 14px 18px; border-radius: 14px; border: 1px solid var(--border); }
+    .curr-info { display: flex; align-items: center; gap: 12px; }
+    .curr-code { width: 48px; height: 36px; border-radius: 8px; background: var(--navy); color: var(--gold-light); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+    .curr-name { font-weight: 700; font-size: 1rem; color: var(--navy); }
+    .curr-unit { font-size: 0.78rem; color: var(--muted); }
+    .price-buy, .price-sell { text-align: center; font-weight: 700; font-size: 1.05rem; direction: ltr; }
+    .price-buy { color: #0e7a4b; }
+    .price-sell { color: #b42318; }
+    .footer { background: var(--navy-dark); color: #fff; padding: 16px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 3px solid var(--gold); font-size: 0.92rem; }
+    .footer-item { display: flex; align-items: center; gap: 8px; }
+    .footer-item span.label { color: var(--gold-light); font-weight: 700; }
+    .phone-num { direction: ltr; display: inline-block; font-weight: 700; color: #fff; }
+    @media (max-width: 600px) {
+      .header { flex-direction: column; align-items: flex-start; }
+      .date-badge { width: 100%; text-align: right; }
+      .rates-wrap { padding: 16px; }
+    }
+  </style>
+</head><body>
+  <div class="board">
+    <div class="header">
+      <div class="brand">
+        <div class="logo-box">
+          <svg viewBox="0 0 200 200" width="68" height="68" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#0f2454" stroke-width="6"/>
+            <circle cx="100" cy="100" r="84" fill="none" stroke="#0f2454" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="100" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="34" fill="#0f2454">[Havi]</text>
+            <line x1="40" y1="84" x2="160" y2="84" stroke="#d4a843" stroke-width="2.5"/>
+            <text x="100" y="116" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-weight="bold" font-size="22" fill="#0f2454">نوسینگەی هاڤی</text>
+            <text x="100" y="142" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="13" fill="#0f2454">بۆ ئاڵوگۆڕی دراو</text>
+            <text x="100" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="13" fill="#d4a843">0750 393 6996</text>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>نوسینگەی هاڤی</h1>
+          <p>بۆ ئاڵوگۆڕی دراو • نرخەکانی ئەمڕۆ</p>
+        </div>
+      </div>
+      <div class="date-badge" id="dateTimeBox"></div>
+    </div>
+    <div class="rates-wrap">
+      <div class="table-head">
+        <span>دراو</span>
+        <span>کڕین (IQD)</span>
+        <span>فرۆشتن (IQD)</span>
+      </div>
+      <div class="rates-list" id="ratesList"></div>
+    </div>
+    <div class="footer">
+      <div class="footer-item">
+        <span class="label">ناونیشان:</span>
+        <span>هەولێر - شێخەڵڵا</span>
+      </div>
+      <div class="footer-item">
+        <span class="label">ژمارە تەلەفۆن:</span>
+        <span class="phone-num">07503936996</span>
+      </div>
+    </div>
+  </div>  <script>
+    const rates = [
+      { code: "USD", name: "دۆلاری ئەمریکی", unit: "١٠٠ دۆلار", buy: 150000, sell: 150500 },
+      { code: "EUR", name: "یۆرۆ", unit: "١٠٠ یۆرۆ", buy: 161000, sell: 162500 },
+      { code: "GBP", name: "پاوەندی بەریتانی", unit: "١٠٠ پاوەند", buy: 189000, sell: 191000 },
+      { code: "TRY", name: "لیرەی تورکی", unit: "١,٠٠٠ لیرە", buy: 4300, sell: 4450 },
+      { code: "SAR", name: "ڕیاڵی سعودی", unit: "١٠٠ ڕیاڵ", buy: 39800, sell: 40300 }
+    ];
+
+    const listEl = document.getElementById("ratesList");
+    listEl.innerHTML = rates.map((r) => `
+      <div class="rate-row">
+        <div class="curr-info">
+          <div class="curr-code">${r.code}</div>
+          <div>
+            <div class="curr-name">${r.name}</div>
+            <div class="curr-unit">${r.unit}</div>
+          </div>
+        </div>
+        <div class="price-buy">${r.buy.toLocaleString("en-US")}</div>
+        <div class="price-sell">${r.sell.toLocaleString("en-US")}</div>
+      </div>
+    `).join("");
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("dateTimeBox").innerHTML =
+        `<div>بەروار: ${now.toLocaleDateString("en-GB")}</div>` +
+        `<div>کات: ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</div>`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
